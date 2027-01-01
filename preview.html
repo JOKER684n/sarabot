@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SARAB</title>
+<meta name="description" content="You see it from a distance. Up close, there is nothing.">
+<meta name="theme-color" content="#000000">
+<style>
+  :root{
+    --ink:#000; --white:#f6f6f3; --grey:#8f8f8a; --dim:#4c4c49; --line:rgba(255,255,255,.14);
+    --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+    --sans:"Inter","Helvetica Neue",Arial,system-ui,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--ink);color:var(--white);font-family:var(--serif);
+       -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:#fff;color:#000}
+
+  /* ── grain ───────────────────────────────── */
+  .grain{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;mix-blend-mode:screen;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='.55'/></svg>")}
+
+  /* ── hero ────────────────────────────────── */
+  .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;
+        padding:clamp(18px,3.4vh,34px) clamp(18px,4vw,44px) clamp(22px,3.6vh,40px);overflow:hidden}
+  .hero .bg{position:absolute;inset:-6%;z-index:0;
+    background-image:url("preview-hero.jpg");background-size:cover;background-position:50% 42%;
+    filter:grayscale(1) contrast(1.12) brightness(.62);
+    transform:scale(1.02);animation:drift 34s ease-in-out infinite alternate}
+  .hero .veil{position:absolute;inset:0;z-index:1;
+    background:radial-gradient(72% 58% at 50% 38%,rgba(0,0,0,.18),rgba(0,0,0,.72) 72%,#000 100%),
+               linear-gradient(180deg,rgba(0,0,0,.62),transparent 26%,transparent 62%,rgba(0,0,0,.88))}
+  @keyframes drift{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.09) translate3d(0,-1.4%,0)}}
+
+  .top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between}
+  .mark{display:flex;align-items:center;gap:10px;font-family:var(--sans);font-size:10.5px;letter-spacing:.42em;color:#d8d8d3}
+  .mark i{display:block;width:26px;height:26px;border:1px solid rgba(255,255,255,.34);font-style:normal;
+          display:grid;place-items:center;font-size:9px;color:#fff}
+  .top nav{display:flex;gap:22px;font-family:var(--sans);font-size:10.5px;letter-spacing:.24em;color:#bdbdb8}
+  .top nav a{opacity:.75;transition:opacity .3s}
+  .top nav a:hover{opacity:1}
+
+  .center{position:relative;z-index:2;text-align:center;padding:6vh 0}
+  .eyebrow{font-family:var(--sans);font-size:10px;letter-spacing:.55em;color:#a9a9a4;margin-bottom:clamp(14px,2.4vh,26px)}
+  h1{font-size:clamp(74px,15vw,190px);line-height:.86;font-weight:300;letter-spacing:.06em;
+     text-shadow:0 24px 70px rgba(0,0,0,.6)}
+  .rule{width:min(320px,52vw);height:1px;margin:clamp(18px,3vh,30px) auto 0;
+        background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent)}
+  .line{margin-top:clamp(16px,2.6vh,26px);font-size:clamp(17px,2.1vw,23px);color:#e2e2dd;font-style:italic;
+        letter-spacing:.01em;line-height:1.6}
+
+  .bottom{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;
+          gap:18px;flex-wrap:wrap;font-family:var(--sans);font-size:11px;letter-spacing:.16em;color:#a5a5a0}
+  .ctas{display:flex;gap:10px;flex-wrap:wrap}
+  .cta{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border:1px solid rgba(255,255,255,.34);
+       font-size:10.5px;letter-spacing:.2em;color:#fff;background:rgba(0,0,0,.25);backdrop-filter:blur(6px);
+       transition:.25s}
+  .cta:hover{background:#fff;color:#000;border-color:#fff}
+  .cta.solid{background:#f6f6f3;color:#000;border-color:#f6f6f3}
+  .cta.solid:hover{background:#fff}
+  .cta span{font-size:12px;line-height:1}
+  .meta{display:flex;gap:26px;flex-wrap:wrap}
+  .meta b{display:block;color:#fff;font-weight:500;letter-spacing:.1em;font-size:12px;margin-bottom:3px}
+
+  /* ── statement band ──────────────────────── */
+  .band{position:relative;border-top:1px solid var(--line);padding:clamp(56px,11vh,120px) clamp(20px,6vw,64px);
+        display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,72px);align-items:center}
+  .band .txt{max-width:36ch}
+  .band h2{font-size:clamp(30px,4.4vw,54px);font-weight:300;line-height:1.1;letter-spacing:.01em}
+  .band p{margin-top:20px;color:var(--grey);font-family:var(--sans);font-size:13.5px;line-height:1.85;letter-spacing:.01em}
+  .band ul{margin-top:26px;list-style:none;font-family:var(--sans);font-size:11.5px;letter-spacing:.18em;color:#8d8d88}
+  .band li{padding:11px 0;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;gap:16px}
+  .band li b{color:#ededE8;font-weight:500;letter-spacing:.08em}
+  .frame{position:relative;border:1px solid var(--line);overflow:hidden;aspect-ratio:4/5}
+  .frame img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15) brightness(.72);
+             transform:scale(1.01);transition:transform 1.2s ease}
+  .frame:hover img{transform:scale(1.05)}
+
+  footer{border-top:1px solid var(--line);padding:26px clamp(20px,6vw,64px);
+         display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+         font-family:var(--sans);font-size:10.5px;letter-spacing:.2em;color:#6d6d68}
+
+  /* ── reveal ──────────────────────────────── */
+  .rv{opacity:0;transform:translateY(14px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+  .rv.d1{animation-delay:.12s}.rv.d2{animation-delay:.26s}.rv.d3{animation-delay:.42s}.rv.d4{animation-delay:.58s}
+  @keyframes rise{to{opacity:1;transform:none}}
+
+  @media (max-width:860px){
+    .band{grid-template-columns:1fr}
+    .top nav{display:none}
+    .bottom{gap:22px}
+    .meta{width:100%;justify-content:space-between}
+    h1{letter-spacing:.04em}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .hero .bg,.rv{animation:none;opacity:1;transform:none}
+    .frame img{transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<main class="hero">
+  <div class="bg"></div><div class="veil"></div>
+
+  <div class="top rv">
+    <div class="mark"><i>◈</i>SARAB</div>
+    <nav>
+      <a href="#about">ABOUT</a>
+      <a href="https://whatsapp.com/channel/0029Vb9py613GJP6wO2RWe1n" target="_blank" rel="noopener">CHANNEL</a>
+      <a href="https://sarabot.env.pm/" target="_blank" rel="noopener">BOT</a>
+    </nav>
+  </div>
+
+  <div class="center">
+    <div class="eyebrow rv d1">S A R A B</div>
+    <h1 class="rv d1">SARAB</h1>
+    <div class="rule rv d2"></div>
+    <p class="line rv d2">You see it from a distance. Up close, there is nothing.</p>
+  </div>
+
+  <div class="bottom">
+    <div class="ctas rv d3">
+      <a class="cta solid" href="https://sarabot.env.pm/" target="_blank" rel="noopener">INSTALL THE BOT <span>↗</span></a>
+      <a class="cta" href="https://whatsapp.com/channel/0029Vb9py613GJP6wO2RWe1n" target="_blank" rel="noopener">WHATSAPP CHANNEL <span>↗</span></a>
+    </div>
+    <div class="meta rv d4">
+      <div><b>+20 121 129 8676</b>CONTACT</div>
+      <div><b>sarab.env.pm</b>DOMAIN</div>
+      <div><b>2026</b>SINCE</div>
+    </div>
+  </div>
+</main>
+
+<section class="band" id="about">
+  <div class="txt">
+    <h2>Every mirage has a source.</h2>
+    <p>SARAB is a WhatsApp bot that runs on your own number: twelve sections, from downloads and
+       stickers to name styling, translation and group protection. No ads, no noise — just the parts
+       you actually use.</p>
+    <ul>
+      <li><span>01 — GROUPS</span><b>MANAGE</b></li>
+      <li><span>02 — AI MODELS</span><b>ASK</b></li>
+      <li><span>03 — STICKERS</span><b>CREATE</b></li>
+      <li><span>04 — VIDEO &amp; MUSIC</span><b>DOWNLOAD</b></li>
+      <li><span>05 — NAME STYLING</span><b>DECORATE</b></li>
+    </ul>
+  </div>
+  <div class="frame">
+    <img src="preview-hero.jpg" alt="SARAB">
+  </div>
+</section>
+
+<footer>
+  <span>◈ SARAB — 2026</span>
+  <span>YOU SEE IT FROM A DISTANCE.</span>
+</footer>
+</body></html>
